@@ -447,11 +447,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    #project-tags {
-      margin: 0;
-      font: 12px/1.55 var(--mono);
-      color: var(--acid);
-    }
+    
 
     .drawer-nav {
       display: grid;
@@ -619,7 +615,11 @@
         transition: none !important;
       }
     }
-  </style>
+  
+    #inspector, #inspector * {
+      font-family: Bahnschrift, "Segoe UI", sans-serif;
+    }
+</style>
 </head>
 
 <body>
@@ -739,8 +739,7 @@
       </figure>
 
       <dl id="metrics"></dl>
-      <h3>CORE STACK</h3>
-      <p id="project-tags"></p>
+      
     </div>
 
     <nav class="drawer-nav" aria-label="Browse projects">
@@ -1471,37 +1470,49 @@
         encodeURIComponent(profile.github.trim());
 
       const projects = [
-        {
-          architecture: "OpenCV encodes each frame as JPEG. TCP carries length-prefixed frames over one byte stream. UDP splits each frame into numbered fragments. The receiver needs every fragment to decode the frame.",
-          heading: "MEASURED - 5% CONFIGURED PACKET LOSS",
-          stack: "Python / OpenCV / TCP/UDP sockets / Wireshark / Linux netem",
-          metrics: [
-            ["Per protocol", "3 runs x 600 frames"],
-            ["Mean goodput - TCP / UDP", "7.36 / 2.26 Mbps"]
-          ]
-        },
-        {
-          architecture: "The benchmark compares word counts on the same text. Hadoop mappers emit word-count pairs for reducers to sum. Spark tokenizes the same input with flatMap and sums it with reduceByKey. Compare per-word counts before timing the jobs.",
-          heading: "BENCHMARK DESIGN",
-          stack: "Hadoop MapReduce / Apache Spark / RDD",
-          metrics: [
-            ["Inputs", "1 corpus / 2 engines"],
-            ["Acceptance target", "0 differing word counts"],
-            ["Speedup", "Hadoop time / Spark time"]
-          ]
-        },
-        {
-          architecture: "The proposed binary-classification pipeline assembles and scales features inside each training fold. Cross-validation selects the L2 penalty for logistic regression. Refit the selected pipeline on all training data and evaluate it once on held-out examples.",
-          heading: "PROPOSED MODEL COMPARISON",
-          stack: "Spark MLlib / VectorAssembler / StandardScaler / LogisticRegression",
-          metrics: [
-            ["L2 penalties", "0.01 / 0.1 / 1.0"],
-            ["Cross-validation", "3 settings x 5 folds = 15 fits"],
-            ["Final training", "1 refit"],
-            ["Held-out metrics", "Positive-class F1 / ROC AUC"]
-          ]
-        }
-      ];
+  {
+    "architecture": "JPEG streaming via TCP framing and UDP fragmentation.",
+    "heading": "MEASURED - 5% CONFIGURED LOSS - 3 TRIALS",
+    "metrics": [
+      [
+        "Goodput - TCP / UDP",
+        "7.36 / 2.26 Mbps"
+      ]
+    ]
+  },
+  {
+    "architecture": "Word count accuracy and execution time comparison.",
+    "heading": "BENCHMARK DESIGN",
+    "metrics": [
+      [
+        "Accuracy target",
+        "0 differing counts"
+      ],
+      [
+        "Speedup",
+        "Hadoop time / Spark time"
+      ]
+    ]
+  },
+  {
+    "architecture": "Regularized logistic regression with cross-validation.",
+    "heading": "PROPOSED MODEL COMPARISON",
+    "metrics": [
+      [
+        "L2 penalties",
+        "0.01 / 0.1 / 1.0"
+      ],
+      [
+        "Cross-validation",
+        "5 folds"
+      ],
+      [
+        "Evaluation",
+        "F1 / ROC AUC"
+      ]
+    ]
+  }
+];
 
       const setMode = initBlocks(
         byId("terrain"),
@@ -1568,7 +1579,7 @@
         byId("project-name").textContent =
           row.querySelector(".project-title").textContent;
 
-        byId("project-tags").textContent = project.stack;
+        
         byId("architecture").textContent = project.architecture;
         byId("metrics-heading").textContent = project.heading;
 
